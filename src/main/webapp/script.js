@@ -65,23 +65,9 @@ function goBack() {
     history.back();
 }
 
-function clearPokemonToSession() {
-	console.log("Stringified: " + stringifiedJSON)
-	console.log("JSON: " + pokemonJSON)
-	
-	sessionStorage.removeItem("pokeName")
-	sessionStorage.removeItem("pokeType")
-	sessionStorage.removeItem("pokeMove")
-	sessionStorage.removeItem("pokeNumber")
-	
-	sessionStorage.setItem("pokemon", pokemonJSON)
-	console.log("Saving the following pokemon to sessionStorage: " + pokemonJSON)
-}
-
 // Initialize
 history.replaceState({ page: 'welcome' }, '', '');
 
-// Submit om te beginnen met registratie
 document.getElementById('registratie-form').addEventListener('submit', function (event) {
     event.preventDefault();
 	console.log('Start registration')
@@ -142,8 +128,17 @@ document.getElementById('pokedex-form').addEventListener('submit', function (eve
         body: stringifiedJSON,
     });
 	
+	clearPokemonFromSession()
+	
 	document.location.href = "/pap"
 });
+
+function clearPokemonFromSession() {
+	sessionStorage.removeItem("pokeName")
+	sessionStorage.removeItem("pokeType")
+	sessionStorage.removeItem("pokeMove")
+	sessionStorage.removeItem("pokeNumber")
+}
 
 // place holder voor dropdown
 function selectPokemon(pokemonValue) {
