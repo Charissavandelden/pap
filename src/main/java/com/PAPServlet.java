@@ -1,16 +1,18 @@
 package com;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import entities.Pokemon;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
-import entities.Pokemon;
 
 @WebServlet("/pap")
 public class PAPServlet extends HttpServlet implements AbstractServletInterface
@@ -200,7 +202,28 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 			response.addCookie(languageCookie);
 			response.sendRedirect("/pap");
 		} else {
-			response.sendRedirect("/pokemon/name");
+			StringBuilder requestBody = new StringBuilder();
+			try (BufferedReader reader = request.getReader()) {
+				String line;
+				while ((line = reader.readLine()) != null)
+					requestBody.append(line);
+			}
+			String rawBody = requestBody.toString();
+			
+			System.out.println("[PAPServlet] Handling raw JSON post: " + rawBody);
+			ObjectMapper mapper = new ObjectMapper();
+			Pokemon pokemon = mapper.readValue(rawBody, Pokemon.class);
+			
+			System.out.println("[PAPServlet] Mapped pokemon: ");
+			System.out.println(pokemon.getName());
+			System.out.println(pokemon.getType());
+			System.out.println(pokemon.getMove());
+			System.out.println(pokemon.getPokedexNumber());
+
+			HttpSession session = request.getSession();
+			session.setAttribute("pokemon", pokemon);
+			
+			response.sendRedirect("/pap");
 		}
 	}
 
