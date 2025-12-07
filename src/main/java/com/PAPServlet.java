@@ -17,7 +17,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		redirectIfNotLoggedIn(request, response);
@@ -39,7 +39,6 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 
 		// Show pokedex with static pokemon
 		out.println("<div class='pokedex-container' id='pokedex' style='display:block'>");
-		out.println("  <a href='/register' class='home-icon-link'></a>");
 		out.println("  <h2 class='pokedex-header'>" + getText("my_pokedex", language) + "</h2>");
 
 		// Pokemon selectie dropdown
@@ -54,6 +53,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 
 		// pokemon selecties card
 		out.println("  <div class='pokemon-card'>");
+		out.println("  <a href='/register' class='home-icon-link'></a>");
 		out.println("    <h3>Latest registration:</h3>");
 		out.println("    <div class='pokemon-info'>");
 
@@ -208,9 +208,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 	{
 		Pokemon pokemon = (Pokemon) session.getAttribute("pokemon");
 		//Create pikachu if there is no registered pokemon in the session
-		if (pokemon == null)
-			pokemon = createPikachu();
-		return pokemon;
+		return pokemon != null ? pokemon : createPikachu();
 	}
 
 	private Pokemon createPikachu()
