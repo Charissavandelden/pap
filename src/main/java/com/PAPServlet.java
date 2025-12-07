@@ -5,8 +5,9 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.model.Pokemon;
+import com.service.PokemonService;
 
-import entities.Pokemon;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
@@ -20,6 +21,8 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 
 	private static final long serialVersionUID = 1L;
 	
+	private final PokemonService pokemonService = PokemonService.getInstance();
+	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		redirectIfNotLoggedIn(request, response);
@@ -28,17 +31,20 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		PrintWriter out = response.getWriter();
 		HttpSession session = request.getSession(false);
 
-		out.println("<link rel='stylesheet' type='text/css' href='/pokestyle.css'>");
-
 		String language = getCurrentLanguage(request);
+		Long pokedexEntry = (Long) session.getAttribute("pokedexEntry");
+		if (request.getParameter("pokedexEntry") != null)
+			pokedexEntry = Long.parseLong(request.getParameter("pokedexEntry"));
+		if (pokedexEntry == null)
+			pokedexEntry = 25L; // Defaults to pikachu if no pokemon has been created yet
+		Pokemon pokemon = pokemonService.get(pokedexEntry);
 
+		out.println("<link rel='stylesheet' type='text/css' href='/pokestyle.css'>");
 		out.println("<h1 class='pokedex-header'>" + getText("welcome", language) + " Page</h1>");
 		String username = (String) session.getAttribute("username");
 		if (username != null)
 			out.println("<h2 class='pokedex-header'>" + getText("hello_trainer", language) + " " + username + "!</h2>");
-
-		Pokemon pokemon = getPokemon(session);
-
+		
 		// Show pokedex with static pokemon
 		out.println("<div class='pokedex-container' id='pokedex' style='display:block'>");
 		out.println("  <h2 class='pokedex-header'>" + getText("my_pokedex", language) + "</h2>");
@@ -212,36 +218,39 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 			
 			System.out.println("[PAPServlet] Handling raw JSON post: " + rawBody);
 			ObjectMapper mapper = new ObjectMapper();
-			Pokemon pokemon = mapper.readValue(rawBody, Pokemon.class);
+			Pokemon registeringPokemon = mapper.readValue(rawBody, Pokemon.class);
 			
+			if (!validRegistration(registeringPokemon))
+			{
+				response.sendError(400, "Invalid registration, please check your input");
+				return;
+			}
+			
+			if (pokemonService.get(registeringPokemon.getPokedexNumber()) != null)
+			{
+				response.sendError(409, "Pokemon is already registered");
+				return;
+			}
+				
 			System.out.println("[PAPServlet] Mapped pokemon: ");
-			System.out.println(pokemon.getName());
-			System.out.println(pokemon.getType());
-			System.out.println(pokemon.getMove());
-			System.out.println(pokemon.getPokedexNumber());
+			System.out.println(registeringPokemon.getName());
+			System.out.println(registeringPokemon.getType());
+			System.out.println(registeringPokemon.getMove());
+			System.out.println(registeringPokemon.getPokedexNumber());
+			
+			Pokemon pokemon = pokemonService.put(registeringPokemon);
 
 			HttpSession session = request.getSession();
-			session.setAttribute("pokemon", pokemon);
-			
-			response.sendRedirect("/pap");
+			session.setAttribute("pokedexEntry", pokemon.getPokedexNumber());
 		}
 	}
-
-	private Pokemon getPokemon(HttpSession session)
+	
+	private boolean validRegistration(Pokemon registeringPokemon)
 	{
-		Pokemon pokemon = (Pokemon) session.getAttribute("pokemon");
-		//Create pikachu if there is no registered pokemon in the session
-		return pokemon != null ? pokemon : createPikachu();
-	}
-
-	private Pokemon createPikachu()
-	{
-		Pokemon pikachu = new Pokemon();
-		pikachu.setName("Pikachu");
-		pikachu.setType("Electric");
-		pikachu.setMove("Thunder Bolt");
-		pikachu.setPokedexNumber(25);
-
-		return pikachu;
+		return registeringPokemon.getName() != null &&
+				registeringPokemon.getType() != null &&
+				registeringPokemon.getMove() != null &&
+				registeringPokemon.getPokedexNumber() != null &&
+				registeringPokemon.getPokedexNumber() > 0;
 	}
 }
