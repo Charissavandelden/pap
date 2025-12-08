@@ -118,6 +118,7 @@ document.getElementById('pokedex-form').addEventListener('submit', function (eve
 		"move": sessionStorage.getItem("pokeMove"),
 		"pokedexNumber": sessionStorage.getItem("pokeNumber")
 	})
+	clearPokemonFromSession()
 	
 	console.log('Posting JSON: ' + stringifiedJSON)
 	fetch("/pap", {
@@ -126,11 +127,15 @@ document.getElementById('pokedex-form').addEventListener('submit', function (eve
 			"Content-Type": "application/json",
 		},
         body: stringifiedJSON,
-    });
+    })
+	.then(response => {
+		if (!response.ok) {
+			throw new Error('Response was not ok: ' + response.statusText)
+		}
+		document.location.href = "/pap?pokedexNumber=" + pokeNumber
+	})
+	.catch(error => console.error('Error: ', error));
 	
-	clearPokemonFromSession()
-	
-	document.location.href = "/pap"
 });
 
 function clearPokemonFromSession() {

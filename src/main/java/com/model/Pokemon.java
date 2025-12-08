@@ -1,4 +1,4 @@
-package entities;
+package com.model;
 
 public class Pokemon {
 
@@ -8,7 +8,7 @@ public class Pokemon {
 	
 	private String move = "";
 	
-	private int pokedexNumber = 0;
+	private Long pokedexNumber = 0L;
 	
 	public String getName() {
 		return name;
@@ -28,10 +28,10 @@ public class Pokemon {
 	public void setMove(String move) {
 		this.move = move;
 	}
-	public int getPokedexNumber() {
+	public Long getPokedexNumber() {
 		return pokedexNumber;
 	}
-	public void setPokedexNumber(int pokedexNumber) {
+	public void setPokedexNumber(Long pokedexNumber) {
 		this.pokedexNumber = pokedexNumber;
 	}
 	
