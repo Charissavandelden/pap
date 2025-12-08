@@ -1,3 +1,4 @@
+// De verschillende div containers
 let pokedex = document.getElementById('pokedex');
 let welcomePage = document.getElementById("welcomepage");
 let namePage = document.getElementById("namepage");
@@ -53,82 +54,6 @@ window.addEventListener('popstate', function(event) {
     }
 });
 
-// Initialize
-history.replaceState({ page: 'welcome' }, '', '');
-
-document.getElementById('registratie-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    fetch("/pokemon/name", {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-    })
-        .then(response => {
-            navigateTo('name');
-        })
-        .catch(error => {
-            console.error('AJAX error:', error);
-        });
-});
-
-document.getElementById('name-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    fetch("/pokemon/move", {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-    })
-        .then(response => {
-            navigateTo('type');
-        })
-        .catch(error => {
-            console.error('AJAX error:', error);
-        });
-});
-
-document.getElementById('type-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    fetch("/pokemon/move", {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-    })
-        .then(response => {
-            navigateTo('move');
-        })
-        .catch(error => {
-            console.error('AJAX error:', error);
-        });
-});
-
-document.getElementById('move-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    fetch("/pokemon/move", {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-    })
-        .then(response => {
-            navigateTo('pokedexNumber');
-        })
-        .catch(error => {
-            console.error('AJAX error:', error);
-        });
-});
-
-document.getElementById('pokedex-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    document.location.href = "/pap";
-});
-
 document.addEventListener('DOMContentLoaded', function() {
     const backButtons = document.querySelectorAll('[id^="back-button-"]');
     backButtons.forEach(button => {
@@ -138,6 +63,81 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function goBack() {
     history.back();
+}
+
+// Initialize
+history.replaceState({ page: 'welcome' }, '', '');
+
+document.getElementById('registratie-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+	console.log('Start registration')
+	
+    navigateTo('name');
+});
+
+document.getElementById('name-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+	let pokeName = document.getElementsByName("pokeName").item(0).value
+	sessionStorage.setItem("pokeName", pokeName)
+	console.log('Setting sessionStorage pokeName: ' + pokeName)
+	
+    navigateTo('type');
+});
+
+document.getElementById('type-form').addEventListener('submit', function (event) {
+	event.preventDefault();
+
+	let pokeType = document.getElementsByName("pokeType").item(0).value
+	sessionStorage.setItem("pokeType", pokeType)
+	console.log('Setting sessionStorage pokeType: ' + pokeType)
+
+    navigateTo('move');
+});
+
+document.getElementById('move-form').addEventListener('submit', function (event) {
+	event.preventDefault();
+
+	let pokeMove = document.getElementsByName("pokeMove").item(0).value
+	sessionStorage.setItem("pokeMove", pokeMove)
+	console.log('Setting sessionStorage pokeMove: ' + pokeMove)
+
+    navigateTo('pokedexNumber');
+});
+
+document.getElementById('pokedex-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+	let pokeNumber = document.getElementsByName("pokeNumber").item(0).value
+	sessionStorage.setItem("pokeNumber", pokeNumber)
+	console.log('Setting sessionStorage pokeNumber: ' + pokeNumber)
+	
+	let stringifiedJSON = JSON.stringify({
+		"name": sessionStorage.getItem("pokeName"),
+		"type": sessionStorage.getItem("pokeType"),
+		"move": sessionStorage.getItem("pokeMove"),
+		"pokedexNumber": sessionStorage.getItem("pokeNumber")
+	})
+	
+	console.log('Posting JSON: ' + stringifiedJSON)
+	fetch("/pap", {
+        method: 'POST',
+		headers: {
+			"Content-Type": "application/json",
+		},
+        body: stringifiedJSON,
+    });
+	
+	clearPokemonFromSession()
+	
+	document.location.href = "/pap"
+});
+
+function clearPokemonFromSession() {
+	sessionStorage.removeItem("pokeName")
+	sessionStorage.removeItem("pokeType")
+	sessionStorage.removeItem("pokeMove")
+	sessionStorage.removeItem("pokeNumber")
 }
 
 // place holder voor dropdown

@@ -1,8 +1,12 @@
 package com;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import entities.Pokemon;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
@@ -10,14 +14,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import entities.Pokemon;
-
 @WebServlet("/pap")
 public class PAPServlet extends HttpServlet implements AbstractServletInterface
 {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		redirectIfNotLoggedIn(request, response);
@@ -39,7 +41,6 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 
 		// Show pokedex with static pokemon
 		out.println("<div class='pokedex-container' id='pokedex' style='display:block'>");
-		out.println("  <a href='/register' class='home-icon-link'></a>");
 		out.println("  <h2 class='pokedex-header'>" + getText("my_pokedex", language) + "</h2>");
 
 		// Pokemon selectie dropdown
@@ -54,6 +55,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 
 		// pokemon selecties card
 		out.println("  <div class='pokemon-card'>");
+		out.println("  <a href='/register' class='home-icon-link'></a>");
 		out.println("    <h3>Latest registration:</h3>");
 		out.println("    <div class='pokemon-info'>");
 
@@ -200,7 +202,28 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 			response.addCookie(languageCookie);
 			response.sendRedirect("/pap");
 		} else {
-			response.sendRedirect("/pokemon/name");
+			StringBuilder requestBody = new StringBuilder();
+			try (BufferedReader reader = request.getReader()) {
+				String line;
+				while ((line = reader.readLine()) != null)
+					requestBody.append(line);
+			}
+			String rawBody = requestBody.toString();
+			
+			System.out.println("[PAPServlet] Handling raw JSON post: " + rawBody);
+			ObjectMapper mapper = new ObjectMapper();
+			Pokemon pokemon = mapper.readValue(rawBody, Pokemon.class);
+			
+			System.out.println("[PAPServlet] Mapped pokemon: ");
+			System.out.println(pokemon.getName());
+			System.out.println(pokemon.getType());
+			System.out.println(pokemon.getMove());
+			System.out.println(pokemon.getPokedexNumber());
+
+			HttpSession session = request.getSession();
+			session.setAttribute("pokemon", pokemon);
+			
+			response.sendRedirect("/pap");
 		}
 	}
 
@@ -208,9 +231,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 	{
 		Pokemon pokemon = (Pokemon) session.getAttribute("pokemon");
 		//Create pikachu if there is no registered pokemon in the session
-		if (pokemon == null)
-			pokemon = createPikachu();
-		return pokemon;
+		return pokemon != null ? pokemon : createPikachu();
 	}
 
 	private Pokemon createPikachu()

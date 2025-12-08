@@ -133,7 +133,7 @@ public interface AbstractServletInterface {
 			case "page_not_found_message":
 				return language.equals("nl") ? "De pagina die je zoekt bestaat niet. Misschien is deze Pokémon weggelopen!" : "The page you're looking for doesn't exist. Maybe this Pokémon ran away!";
 			case "back_to_pokedex":
-				return language.equals("nl") ? "Terug naar Pokédex" : "Back to Pokédx";
+				return language.equals("nl") ? "Terug naar Pokédex" : "Back to Pokédex";
 			case "video_not_supported":
 				return language.equals("nl") ? "Je browser ondersteunt deze video niet." : "Your browser does not support this video.";
 			case "server_error":
