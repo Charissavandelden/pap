@@ -20,9 +20,9 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private final PokemonService pokemonService = PokemonService.getInstance();
-	
+
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		redirectIfNotLoggedIn(request, response);
@@ -44,7 +44,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		String username = (String) session.getAttribute("username");
 		if (username != null)
 			out.println("<h2 class='pokedex-header'>" + getText("hello_trainer", language) + " " + username + "!</h2>");
-		
+
 		// Show pokedex with static pokemon
 		out.println("<div class='pokedex-container' id='pokedex' style='display:block'>");
 		out.println("  <h2 class='pokedex-header'>" + getText("my_pokedex", language) + "</h2>");
@@ -215,36 +215,36 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 					requestBody.append(line);
 			}
 			String rawBody = requestBody.toString();
-			
+
 			System.out.println("[PAPServlet] Handling raw JSON post: " + rawBody);
 			ObjectMapper mapper = new ObjectMapper();
 			Pokemon registeringPokemon = mapper.readValue(rawBody, Pokemon.class);
-			
+
 			if (!validRegistration(registeringPokemon))
 			{
-				response.sendError(400, "Invalid registration, please check your input");
+				response.sendRedirect("/404?error=validation&message=Invalid registration data");
 				return;
 			}
-			
+
 			if (pokemonService.get(registeringPokemon.getPokedexNumber()) != null)
 			{
-				response.sendError(409, "Pokemon is already registered");
+				response.sendRedirect("/404?error=conflict&message=Pokemon is already registered");
 				return;
 			}
-				
+
 			System.out.println("[PAPServlet] Mapped pokemon: ");
 			System.out.println(registeringPokemon.getName());
 			System.out.println(registeringPokemon.getType());
 			System.out.println(registeringPokemon.getMove());
 			System.out.println(registeringPokemon.getPokedexNumber());
-			
+
 			Pokemon pokemon = pokemonService.put(registeringPokemon);
 
 			HttpSession session = request.getSession();
 			session.setAttribute("pokedexEntry", pokemon.getPokedexNumber());
 		}
 	}
-	
+
 	private boolean validRegistration(Pokemon registeringPokemon)
 	{
 		return registeringPokemon.getName() != null &&

@@ -142,6 +142,18 @@ public interface AbstractServletInterface {
 				return language.equals("nl") ? "Oeps! Blastoise is Overweldigd!" : "Oops! Blastoise is Overwhelmed!";
 			case "server_error_message":
 				return language.equals("nl") ? "Er is iets misgegaan op de server. Blastoise probeert het probleem het onderwater op te lossen!" : "Something went wrong on the server. Blastoise is trying to fix the problem under water!";
+			case "validation_error":
+				return language.equals("nl") ? "Validatie Fout" : "Validation Error";
+			case "invalid_pokemon_data":
+				return language.equals("nl") ? "Ongeldige Pokemon Gegevens!" : "Invalid Pokemon Data!";
+			case "validation_error_message":
+				return language.equals("nl") ? "De ingevoerde Pokemon gegevens zijn ongeldig. Controleer je invoer en probeer opnieuw!" : "The entered Pokemon data is invalid. Please check your input and try again!";
+			case "pokemon_exists":
+				return language.equals("nl") ? "Pokemon Bestaat Al" : "Pokemon Exists";
+			case "pokemon_already_registered":
+				return language.equals("nl") ? "Deze Pokemon is Al Geregistreerd!" : "This Pokemon is Already Registered!";
+			case "conflict_error_message":
+				return language.equals("nl") ? "Er bestaat al een Pokemon met dit Pokedex nummer. Kies een ander nummer!" : "A Pokemon with this Pokedex number already exists. Please choose a different number!";
 			default:
 				return key;
 		}
