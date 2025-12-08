@@ -3,6 +3,7 @@ package com;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.model.Pokemon;
@@ -53,9 +54,16 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("  <div class='pokemon-selector'>");
 		out.println("    <label class='form-label'>Select Pokemon:</label>");
 		out.println("    <select class='pokemon-dropdown' onchange='selectPokemon(this.value)'>");
-		out.println("      <option value='pikachu' selected>Pikachu (Latest)</option>");
-		out.println("      <option value='placeholder1'>Charizard</option>");
-		out.println("      <option value='placeholder2'>Blastoise</option>");
+
+		// haal pokemon op
+		for (Map.Entry<Long, Pokemon> entry : pokemonService.getAll().entrySet()) {
+			Pokemon p = entry.getValue();
+			boolean isSelected = p.getPokedexNumber().equals(pokedexEntry);
+			out.println("      <option value='" + p.getPokedexNumber() + "'" +
+				(isSelected ? " selected" : "") + ">" +
+				p.getName() + " (#" + p.getPokedexNumber() + ")</option>");
+		}
+
 		out.println("    </select>");
 		out.println("  </div>");
 

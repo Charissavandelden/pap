@@ -65,7 +65,6 @@ function goBack() {
     history.back();
 }
 
-// Initialize
 history.replaceState({ page: 'welcome' }, '', '');
 
 document.getElementById('registratie-form').addEventListener('submit', function (event) {
@@ -80,9 +79,7 @@ document.getElementById('name-form').addEventListener('submit', function (event)
 
 	let pokeName = document.getElementsByName("pokeName").item(0).value
 	if (pokeName == null || pokeName.length === 0) {
-        // this.hideLoading();
     const errorText = "naam mag niet leeg zijn";
-        // if (onSuccess) onSuccess(data);
     showErrorPopup(errorText);
 	return;
     }
@@ -179,19 +176,13 @@ function clearPokemonFromSession() {
 }
 
 function showErrorPopup(s) {
-    // The alert() function displays a dialog box with a specified message
     alert(s);
 }
 
-// place holder voor dropdown
 function selectPokemon(pokemonValue) {
     console.log('Selected Pokemon:', pokemonValue);
 
-    if (pokemonValue === 'pikachu') {
-        console.log('Displaying Pikachu');
-    } else if (pokemonValue.startsWith('placeholder')) {
-        console.log('Empty slot selected');
-    } else {
-        console.log('Displaying other Pokemon:', pokemonValue);
+    if (pokemonValue) {
+        window.location.href = "/pap?pokedexEntry=" + pokemonValue;
     }
 }
