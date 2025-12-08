@@ -79,9 +79,16 @@ document.getElementById('name-form').addEventListener('submit', function (event)
     event.preventDefault();
 
 	let pokeName = document.getElementsByName("pokeName").item(0).value
+	if (pokeName == null || pokeName.length === 0) {
+        // this.hideLoading();
+    const errorText = "naam mag niet leeg zijn";
+        // if (onSuccess) onSuccess(data);
+    showErrorPopup(errorText);
+	return;
+    }
+	
 	sessionStorage.setItem("pokeName", pokeName)
 	console.log('Setting sessionStorage pokeName: ' + pokeName)
-	
     navigateTo('type');
 });
 
@@ -89,9 +96,21 @@ document.getElementById('type-form').addEventListener('submit', function (event)
 	event.preventDefault();
 
 	let pokeType = document.getElementsByName("pokeType").item(0).value
+	
+	const types = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"];
+	if (pokeType == null) {
+        const errorText = "type mag niet leeg zijn";
+        showErrorPopup(errorText);
+		return;
+    }
+	if (pokeType != null && !types.includes(pokeType)) {
+        const errorText = "type is invalid: " + pokeType;
+        showErrorPopup(errorText);
+		return;
+    }	
+	
 	sessionStorage.setItem("pokeType", pokeType)
 	console.log('Setting sessionStorage pokeType: ' + pokeType)
-
     navigateTo('move');
 });
 
@@ -99,9 +118,14 @@ document.getElementById('move-form').addEventListener('submit', function (event)
 	event.preventDefault();
 
 	let pokeMove = document.getElementsByName("pokeMove").item(0).value
-	sessionStorage.setItem("pokeMove", pokeMove)
-	console.log('Setting sessionStorage pokeMove: ' + pokeMove)
+	if (pokeMove == null || pokeMove.length === 0) {
+        const errorText = "naam mag niet leeg zijn";
+        showErrorPopup(errorText);
+		return;
+    }
 
+	console.log('Setting sessionStorage pokeMove: ' + pokeMove)
+	sessionStorage.setItem("pokeMove", pokeMove)
     navigateTo('pokedexNumber');
 });
 
@@ -143,6 +167,11 @@ function clearPokemonFromSession() {
 	sessionStorage.removeItem("pokeType")
 	sessionStorage.removeItem("pokeMove")
 	sessionStorage.removeItem("pokeNumber")
+}
+
+function showErrorPopup(s) {
+    // The alert() function displays a dialog box with a specified message
+    alert(s);
 }
 
 // place holder voor dropdown
