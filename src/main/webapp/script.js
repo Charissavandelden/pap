@@ -67,6 +67,7 @@ function goBack() {
 
 history.replaceState({ page: 'welcome' }, '', '');
 
+// Start registratie
 document.getElementById('registratie-form').addEventListener('submit', function (event) {
     event.preventDefault();
 	console.log('Start registration')
@@ -74,12 +75,13 @@ document.getElementById('registratie-form').addEventListener('submit', function 
     navigateTo('name');
 });
 
+// Invoer naam
 document.getElementById('name-form').addEventListener('submit', function (event) {
     event.preventDefault();
 
 	let pokeName = document.getElementsByName("pokeName").item(0).value
 	if (pokeName == null || pokeName.length === 0) {
-    const errorText = "naam mag niet leeg zijn";
+    const errorText = "Naam mag niet leeg zijn";
     showErrorPopup(errorText);
 	return;
     }
@@ -90,19 +92,19 @@ document.getElementById('name-form').addEventListener('submit', function (event)
     navigateTo('type');
 });
 
+// Invoer type
 document.getElementById('type-form').addEventListener('submit', function (event) {
 	event.preventDefault();
 
 	let pokeType = document.getElementsByName("pokeType").item(0).value
-
-	const types = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"];
+	const types = ["normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
 	if (pokeType == null) {
-        const errorText = "type mag niet leeg zijn";
+        const errorText = "Type mag niet leeg zijn";
         showErrorPopup(errorText);
 		return;
     }
-	if (pokeType != null && !types.includes(pokeType)) {
-        const errorText = "type is invalid: " + pokeType;
+	if (pokeType != null && !types.includes(pokeType.toLowerCase())) {
+        const errorText = "Onbekend type: " + pokeType;
         showErrorPopup(errorText);
 		return;
     }
@@ -113,12 +115,13 @@ document.getElementById('type-form').addEventListener('submit', function (event)
     navigateTo('move');
 });
 
+// Invoer aanval
 document.getElementById('move-form').addEventListener('submit', function (event) {
 	event.preventDefault();
 
 	let pokeMove = document.getElementsByName("pokeMove").item(0).value
 	if (pokeMove == null || pokeMove.length === 0) {
-        const errorText = "naam mag niet leeg zijn";
+        const errorText = "Aanval mag niet leeg zijn";
         showErrorPopup(errorText);
 		return;
     }
@@ -128,6 +131,7 @@ document.getElementById('move-form').addEventListener('submit', function (event)
     navigateTo('pokedexNumber');
 });
 
+// Invoer pokenummer
 document.getElementById('pokedex-form').addEventListener('submit', function (event) {
     event.preventDefault();
 
