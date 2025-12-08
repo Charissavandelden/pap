@@ -73,12 +73,10 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("    <h3>Latest registration:</h3>");
 		out.println("    <div class='pokemon-info'>");
 
-		// Image placeholder
+		// charizard placeholder
 		out.println("      <div class='pokemon-image-section'>");
 		out.println("        <div class='pokemon-image-placeholder'>");
-		out.println("          <div class='image-placeholder-icon'>📷</div>");
-		out.println("          <div class='image-placeholder-text'>Pokemon Image</div>");
-		out.println("          <div class='image-placeholder-subtext'>Coming Soon</div>");
+		out.println("          <img src='/charizard.png' alt='Pokemon Image' class='pokemon-placeholder-image' />");
 		out.println("        </div>");
 		out.println("      </div>");
 
