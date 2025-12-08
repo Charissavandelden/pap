@@ -200,6 +200,8 @@ public interface AbstractServletInterface {
 		out.println("  .pokemon-dropdown { background-color: " + (currentTheme.equals("dark") ? "#444" : "#fff") + "; color: " + textColor + "; border-color: " + (currentTheme.equals("dark") ? "#cc0000" : "#cc0000") + "; }");
 		out.println("  .image-placeholder-text { color: " + textColor + " !important; }");
 		out.println("  .image-placeholder-subtext { color: " + (currentTheme.equals("dark") ? "#aaa" : "#666") + " !important; }");
+		out.println("  .logout-icon-link { background: " + (currentTheme.equals("dark") ? "#ff3333" : "#ff0000") + " !important; }");
+		out.println("  .logout-icon-link:hover { background: " + (currentTheme.equals("dark") ? "#ff6666" : "#ff3333") + " !important; }");
 		out.println("  .error-title { color: " + (currentTheme.equals("dark") ? "#ff6666" : "#cc0000") + " !important; }");
 		out.println("  .error-pokemon { background-color: " + (currentTheme.equals("dark") ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.1)") + "; border-color: " + (currentTheme.equals("dark") ? "#ff6666" : "#cc0000") + "; }");
 		out.println("  .error-pokemon h2 { color: " + (currentTheme.equals("dark") ? "#ff6666" : "#cc0000") + " !important; }");

@@ -70,6 +70,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		// pokemon selecties card
 		out.println("  <div class='pokemon-card'>");
 		out.println("  <a href='/register' class='home-icon-link'></a>");
+		out.println("  <a href='/logout' class='logout-icon-link'></a>");
 		out.println("    <h3>Latest registration:</h3>");
 		out.println("    <div class='pokemon-info'>");
 
@@ -134,6 +135,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("  <h1 class='pokedex-header'>" + getText("new_pokemon_entry", language) + "</h1>");
 		out.println("  <div class='pokemon-entry-card'>");
 		out.println("    <a href='/register' class='home-icon-link'></a>");
+		out.println("    <a href='/logout' class='logout-icon-link'></a>");
 		out.println("    <h3>" + getText("choose_name", language) + "</h3>");
 		out.println("    <div class='pokemon-entry-form'>");
 		out.println("      <form id='name-form'>");
@@ -152,6 +154,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("  <h1 class='pokedex-header'>" + getText("pokemon_type", language) + "</h1>");
 		out.println("  <div class='pokemon-entry-card'>");
 		out.println("    <a href='/register' class='home-icon-link'></a>");
+		out.println("    <a href='/logout' class='logout-icon-link'></a>");
 		out.println("    <h3>" + getText("choose_type", language) + "</h3>");
 		out.println("    <div class='pokemon-entry-form'>");
 		out.println("      <form id='type-form'>");
@@ -170,6 +173,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("  <h1 class='pokedex-header'>" + getText("pokemon_move", language) + "</h1>");
 		out.println("  <div class='pokemon-entry-card'>");
 		out.println("    <a href='/register' class='home-icon-link'></a>");
+		out.println("    <a href='/logout' class='logout-icon-link'></a>");
 		out.println("    <h3>" + getText("choose_move", language) + "</h3>");
 		out.println("    <div class='pokemon-entry-form'>");
 		out.println("      <form id='move-form'>");
@@ -188,6 +192,7 @@ public class PAPServlet extends HttpServlet implements AbstractServletInterface
 		out.println("  <h1 class='pokedex-header'>" + getText("pokedex_number", language) + "</h1>");
 		out.println("  <div class='pokemon-entry-card'>");
 		out.println("    <a href='/register' class='home-icon-link'></a>");
+		out.println("    <a href='/logout' class='logout-icon-link'></a>");
 		out.println("    <h3>" + getText("enter_pokedex_number", language) + "</h3>");
 		out.println("    <div class='pokemon-entry-form'>");
 		out.println("      <form id='pokedex-form'>");

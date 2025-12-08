@@ -196,14 +196,39 @@
     left: 15px;
     width: 30px;
     height: 30px;
+    background: radial-gradient(circle, #4dd0e1, #0288d1);
     border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 10px rgba(77, 208, 225, 0.8);
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-icon-link:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(77, 208, 225, 1.0);
+}
+
+
+/* Logout icon link styling */
+.logout-icon-link {
+    position: absolute;
+    top: 15px;
+    left: 55px;
+    width: 15px;
+    height: 15px;
+    background: #ff0000;
+    border-radius: 50%;
+    border: 2px solid #fff;
     z-index: 10;
     cursor: pointer;
     transition: transform 0.2s ease;
 }
 
-.home-icon-link:hover {
-    transform: scale(1.1);
+.logout-icon-link:hover {
+    transform: scale(1.2);
+    background: #ff3333;
 }
 
 .pokemon-container h1,
@@ -298,10 +323,38 @@
     left: 15px;
     width: 25px;
     height: 25px;
+    background: radial-gradient(circle, #4dd0e1, #0288d1);
     border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 8px rgba(77, 208, 225, 0.6);
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pokemon-entry-card .home-icon-link:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(77, 208, 225, 1.0);
+}
+
+/* Make logout icon work on pokemon-entry-card too */
+.pokemon-entry-card .logout-icon-link {
+    position: absolute;
+    top: 15px;
+    left: 50px;
+    width: 12px;
+    height: 12px;
+    background: #ff0000;
+    border-radius: 50%;
+    border: 2px solid #fff;
     z-index: 10;
     cursor: pointer;
     transition: transform 0.2s ease;
+}
+
+.pokemon-entry-card .logout-icon-link:hover {
+    transform: scale(1.2);
+    background: #ff3333;
 }
 
 .pokemon-entry-card h3 {
